@@ -41,7 +41,7 @@ Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) sup
       `docs/panduan-data.md`. Kerjakan bertahap, per 2-3 villa per commit, di hari berbeda.
 
 ## Fase 1 - Inti SPA (skill: spa-routing-components, state-localstorage) - semua [A]
-- [ ] T1.1 [A] `router.js`: hash routing, parameter (`#/villa/:id`), halaman 404, back/forward jalan.
+- [X] T1.1 [A] `router.js`: hash routing, parameter (`#/villa/:id`), halaman 404, back/forward jalan.
 - [ ] T1.2 [A] `app.js`: load data (`fetch` + `async/await`), mount router ke `<main id="app">`, nav aktif,
       loading dan error state saat fetch.
 - [ ] T1.3 [A] `state.js`: state object, `getState/setState/subscribe`, persist Local Storage (try/catch, versi key).
