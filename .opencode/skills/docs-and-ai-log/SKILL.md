@@ -39,7 +39,8 @@ Latihan: tiap anggota menjelaskan `router.js`, satu komponen, dan `state.js`, se
 kode langsung tanpa AI.
 
 ## Log AI: siapa yang menulis
-- Agent hanya membuat DRAFT baris log di akhir task (lihat "Aturan penutup task" di `AGENTS.md`).
-- Manusia memverifikasi, mengisi `[ISI MANUAL]`, menempel ke `docs/ai-log.md`, dan meng-commit dari akunnya.
+- Agent menulis baris log langsung ke `docs/ai-log.md` di akhir task (lihat "Aturan penutup task" di `AGENTS.md`),
+  berdasarkan fakta sesi dan `git diff`. Tidak boleh mengarang perubahan.
+- Manusia membaca baris itu sebelum commit, mengoreksi bila tidak sesuai, dan meng-commit dari akunnya.
 - Catat bug/kesalahan AI dan koreksi kalian saat kejadian. Itu bahan refleksi nomor 3 dan pertanyaan dosen.
 - Cek berkala sebelum 2 Jan: tiap baris log cocok dengan commit/PR yang ada.

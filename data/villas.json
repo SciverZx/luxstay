@@ -1,0 +1,40 @@
+[
+  {
+    "id": "v01",
+    "nama": "Villa Senja Ubud",
+    "kota": "Ubud",
+    "area": "Bali",
+    "kategori": "pegunungan",
+    "hargaPerMalam": 1850000,
+    "kapasitas": 6,
+    "kamarTidur": 3,
+    "kamarMandi": 3,
+    "minMalam": 1,
+    "rating": 4.8,
+    "fasilitas": ["kolam renang", "wifi", "dapur", "ac", "sarapan"],
+    "lat": -8.5069,
+    "lng": 115.2625,
+    "gambar": ["media/villa-ubud-1.jpg", "media/villa-ubud-2.jpg"],
+    "altGambar": ["Kolam renang Villa Senja Ubud", "Ruang tamu terbuka"],
+    "deskripsi": "Villa privat di tengah sawah Ubud dengan kolam renang pribadi, teras kayu, dan pemandangan pegunungan yang tenang."
+  },
+  {
+    "id": "v02",
+    "nama": "Villa Pantai Canggu",
+    "kota": "Canggu",
+    "area": "Bali",
+    "kategori": "pantai",
+    "hargaPerMalam": 2400000,
+    "kapasitas": 4,
+    "kamarTidur": 2,
+    "kamarMandi": 2,
+    "minMalam": 2,
+    "rating": 4.6,
+    "fasilitas": ["kolam renang", "wifi", "ac", "parkir", "pemandangan pantai"],
+    "lat": -8.6478,
+    "lng": 115.1385,
+    "gambar": ["media/villa-canggu-1.jpg", "media/villa-canggu-2.jpg"],
+    "altGambar": ["Kolam renang Villa Pantai Canggu", "Kamar tidur utama dengan jendela menghadap taman"],
+    "deskripsi": "Villa modern berjarak lima menit jalan kaki dari pantai Canggu, cocok untuk pasangan atau keluarga kecil yang ingin menikmati sunset."
+  }
+]

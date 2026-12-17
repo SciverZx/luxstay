@@ -3,5 +3,5 @@ Catat hanya penggunaan yang penting (memengaruhi fitur, struktur kode, atau desa
 
 | No | Tanggal | Anggota | Tool AI | Bagian / fitur | Ringkasan prompt | Hasil yang dipakai dan perubahan oleh kelompok |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 17 Des 2026 | SciverZx | OpenCode (SubQ Savant 1.4 Free) | T0.3 data/villas.json | Minta 2 villa contoh beda kota/kategori sesuai skema AGENTS.md, tanpa file gambar, lalu verifikasi | Struktur dan isi 2 villa contoh dipakai apa adanya. Sudah dicek: JSON valid, semua field sesuai skema di AGENTS.md. |
+| 2 | 17 Des 2026 | SciverZx | OpenCode (SubQ Savant 1.4 Free) | T0.4 CSS baseline | Minta CSS baseline minimal (reset, container, grid kartu, form, navbar), tautkan ke index.html, lalu verifikasi | Reset, container, dan grid kartu dipakai. Breakpoint 576px saya tambahkan sendiri karena belum ada. Warna sementara dibiarkan karena nanti diganti B. |
