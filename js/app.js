@@ -1,10 +1,16 @@
 // js/app.js
 // Titik masuk SPA: muat data villa, siapkan halaman, lalu mulai router.
 
+import { Footer } from "./components/Footer.js";
+import { Navbar, tandaiNavAktif } from "./components/Navbar.js";
 import { tambahRute, mulaiRouter } from "./router.js";
 
 const URL_VILLA = "data/villas.json";
 const outlet = document.querySelector("#app");
+
+// Shell situs dipasang di sekitar <main id="app">.
+outlet.before(Navbar());
+outlet.after(Footer());
 
 function buatHalaman(judulTeks, ...isi) {
   const section = document.createElement("section");
@@ -74,22 +80,6 @@ async function muatVilla() {
   if (!Array.isArray(data)) throw new Error("format data villa tidak valid");
 
   return data;
-}
-
-function tandaiNavAktif({ path, tidakDitemukan }) {
-  const tautan = document.querySelectorAll(".site-header nav a");
-
-  for (const a of tautan) {
-    const ruteTautan = (a.getAttribute("href") ?? "").replace(/^#/, "") || "/";
-    const aktif =
-      !tidakDitemukan &&
-      (ruteTautan === "/"
-        ? path === "/"
-        : path === ruteTautan || path.startsWith(`${ruteTautan}/`));
-
-    if (aktif) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  }
 }
 
 // --- Rute sementara sampai halaman asli dibuat ---
