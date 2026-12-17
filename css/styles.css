@@ -107,6 +107,18 @@ main {
   text-decoration: underline;
 }
 
+.site-header nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.status-halaman {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  max-width: 640px;
+}
+
 /* ---------- Grid kartu villa ---------- */
 .villa-grid {
   display: grid;

@@ -42,7 +42,7 @@ Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) sup
 
 ## Fase 1 - Inti SPA (skill: spa-routing-components, state-localstorage) - semua [A]
 - [X] T1.1 [A] `router.js`: hash routing, parameter (`#/villa/:id`), halaman 404, back/forward jalan.
-- [ ] T1.2 [A] `app.js`: load data (`fetch` + `async/await`), mount router ke `<main id="app">`, nav aktif,
+- [X] T1.2 [A] `app.js`: load data (`fetch` + `async/await`), mount router ke `<main id="app">`, nav aktif,
       loading dan error state saat fetch.
 - [ ] T1.3 [A] `state.js`: state object, `getState/setState/subscribe`, persist Local Storage (try/catch, versi key).
 - [ ] T1.4 [A] Komponen `Navbar()` (badge jumlah favorit, one-way binding) dan `Footer()`.

@@ -7,6 +7,9 @@ const daftarRute = [];
 let renderTidakDitemukan = buatHalamanTidakDitemukan;
 let outlet = null;
 let namaSitus = "Luxstay";
+let konteksAplikasi = {};
+let setelahRender = null;
+let hashSudahDidengar = false;
 
 /** Daftarkan satu rute, mis. tambahRute("/villa/:id", (params) => view). */
 export function tambahRute(pola, render, opsi = {}) {
@@ -91,20 +94,37 @@ export function renderRute() {
 
   const path = bacaPath();
   const hasil = cocokkanRute(path);
-  const view = hasil ? hasil.rute.render(hasil.params) : renderTidakDitemukan({ path });
+  const ctx = { ...konteksAplikasi, params: hasil ? hasil.params : {} };
+  const view = hasil ? hasil.rute.render(ctx) : null;
 
-  outlet.replaceChildren(view);
+  // Rute tidak cocok ATAU halaman mengembalikan null (mis. id villa tidak ada).
+  const tidakDitemukan = !hasil || !view;
+
+  outlet.replaceChildren(tidakDitemukan ? renderTidakDitemukan({ path }) : view);
   window.scrollTo(0, 0);
 
-  const judul = hasil?.rute.judul ?? "Halaman tidak ditemukan";
+  const judul = tidakDitemukan ? "Halaman tidak ditemukan" : (hasil.rute.judul ?? namaSitus);
   document.title = `${judul} | ${namaSitus}`;
+
+  setelahRender?.({ path, params: hasil?.params ?? {}, tidakDitemukan });
 }
 
 /** Pasang router ke outlet (default <main id="app">) dan mulai mendengarkan hash. */
-export function mulaiRouter({ elemen, situs = "Luxstay" } = {}) {
+export function mulaiRouter({
+  elemen,
+  situs = "Luxstay",
+  konteks = {},
+  setelahRender: callback = null,
+} = {}) {
   outlet = elemen ?? document.querySelector("#app");
   namaSitus = situs;
+  konteksAplikasi = konteks;
+  setelahRender = callback;
 
-  window.addEventListener("hashchange", renderRute);
+  if (!hashSudahDidengar) {
+    window.addEventListener("hashchange", renderRute);
+    hashSudahDidengar = true;
+  }
+
   renderRute();
 }
