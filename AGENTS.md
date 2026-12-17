@@ -10,6 +10,14 @@ HTML + CSS + JavaScript native, di-deploy lewat GitHub Pages + GitHub Actions.
   Jangan menebak aturan, ikuti isi skill.
 - Kerjakan SATU task per sesi, lalu jalankan "Aturan penutup task" di bawah dan berhenti.
 
+## Pembagian peran
+- **A**: setup, router, state, komponen inti, logika booking, desain baseline (asal jalan).
+- **B**: desain final (CSS), plus komponen JS `Gallery`, `Modal`, `Toast`, halaman kontak.
+- **C**: isi `data/villas.json` dan gambar, plus fitur favorit dan riwayat pesanan.
+Lihat `TASKS.md` untuk detail. Siapa pun yang membuka sesi, kerjakan hanya task milik orang itu.
+Jangan mengubah file milik peran lain tanpa lewat PR dan koordinasi. Setelah handoff 25 Des,
+`css/styles.css` hanya diedit oleh B, dan struktur data hanya diubah dengan persetujuan A.
+
 ## Aturan keras (dari instruksi dosen, jangan dilanggar)
 - TANPA framework (React/Vue dll). Komponen dan routing dibuat sendiri.
 - Satu `index.html` saja. Hash routing (`#/villa`), BUKAN history API.
@@ -69,6 +77,7 @@ luxstay/
   "fasilitas": ["kolam renang", "wifi", "dapur", "ac", "sarapan"],
   "lat": -8.5069, "lng": 115.2625,
   "gambar": ["media/villa-ubud-1.jpg", "media/villa-ubud-2.jpg"],
+  "altGambar": ["Kolam renang Villa Senja Ubud", "Ruang tamu terbuka"],
   "deskripsi": "..."
 }
 ```
