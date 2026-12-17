@@ -14,7 +14,10 @@ HTML + CSS + JavaScript native, di-deploy lewat GitHub Pages + GitHub Actions.
 - **A**: setup, router, state, komponen inti, logika booking, desain baseline (asal jalan).
 - **B**: desain final (CSS), plus komponen JS `Gallery`, `Modal`, `Toast`, halaman kontak.
 - **C**: isi `data/villas.json` dan gambar, plus fitur favorit dan riwayat pesanan.
-Lihat `TASKS.md` untuk detail. Siapa pun yang membuka sesi, kerjakan hanya task milik orang itu.
+Lihat `TASKS.md` untuk detail.
+Peran orang yang membuka sesi dibaca dari file lokal `anggota.local.md` (field `peran`). Kerjakan hanya task
+milik peran itu. Kalau file tidak ada atau field kosong, jangan menebak: minta manusia membuat file itu dari
+`anggota.local.example.md`.
 Jangan mengubah file milik peran lain tanpa lewat PR dan koordinasi. Setelah handoff 25 Des,
 `css/styles.css` hanya diedit oleh B, dan struktur data hanya diubah dengan persetujuan A.
 
@@ -117,20 +120,56 @@ Buat 8-10 villa dummy (variasi kota, kategori pantai/pegunungan/kota, harga, kap
 Jalan di Live Server, Console bersih, responsif di 375px dan desktop, di-commit dengan pesan jelas,
 task dicentang di `TASKS.md`.
 
-## Aturan penutup task (wajib di akhir SETIAP task)
-Setelah task selesai, agent TIDAK menulis ke `docs/ai-log.md` sendiri. Agent hanya menampilkan di chat:
+## Verifikasi dan centang task (dikerjakan agent)
+Agent menguji pekerjaannya sendiri sebelum menutup task, lalu mencentang bila aman.
 
-1. **Ringkasan**: file yang dibuat/diubah dan alasannya (maks 5 baris).
-2. **Draft baris log AI** dalam format tabel, siap ditempel manusia:
+1. **Jalankan pengecekan otomatis yang relevan** lewat terminal, dan laporkan tiap hasilnya (perintah + lulus/gagal):
+   - File JSON valid (mis. `node -e "JSON.parse(require('fs').readFileSync('data/villas.json','utf8'))"`).
+   - Semua path gambar/file yang direferensikan benar-benar ada, huruf besar-kecil cocok (GitHub Pages case-sensitive).
+   - Sintaks file JS valid (mis. `node --check`, sesuaikan untuk ES modules).
+   - Jalankan server lokal (`python -m http.server`) dan `curl -I` ke `index.html`, CSS, JS, dan JSON: semua harus 200.
+   - Kalau browser headless (mis. Playwright) tersedia: buka halaman dan pastikan tidak ada error Console.
+     Kalau tidak tersedia, tulis jujur "Console belum diverifikasi".
+2. **Semua lulus -> centang** task itu di `TASKS.md`. Di laporan, pisahkan jelas: apa yang SUDAH terverifikasi
+   dan apa yang BELUM (tampilan visual, Console bila tanpa browser headless).
+3. **Ada yang gagal -> JANGAN centang.** Laporkan error dan dugaan penyebab. Perbaiki sendiri bila sederhana dan
+   masih dalam lingkup task, lalu tes ulang (maks 2 percobaan). Kalau masih gagal, berhenti dan serahkan ke manusia.
+4. Jangan mencentang task milik peran lain, dan jangan mencentang task yang sebagian pekerjaannya manual
+   (mis. membuat repo, menambah collaborator) sebelum manusia menyatakan sudah selesai.
+5. Centang dari agent bukan pengganti membaca kode. Manusia tetap membaca `git diff` sebelum commit dan
+   memutuskan commit-nya.
+
+## Aturan penutup task (wajib di akhir SETIAP task)
+Setelah task selesai, agent MENULIS baris log langsung ke `docs/ai-log.md` (tambah di akhir tabel) dan menampilkan di chat:
+
+1. **Ringkasan**: file yang dibuat/diubah dan alasannya (maks 5 baris), plus hasil verifikasi (lihat bagian di atas).
+2. **Baris log AI**, ditulis agent ke `docs/ai-log.md` dengan kolom:
    `| No | Tanggal | Anggota | Tool AI | Bagian / fitur | Ringkasan prompt | Hasil yang dipakai dan perubahan oleh kelompok |`
-   - Kolom Anggota dan kolom "perubahan oleh kelompok" diisi `[ISI MANUAL]`. Agent tidak boleh mengarang
-     perubahan yang belum dilakukan manusia.
-   - Hanya buat draft bila task memengaruhi fitur, struktur kode, atau desain. Task sepele (typo, rename) tidak perlu.
+   - No: lanjut dari nomor terakhir. Tanggal: hari ini. Anggota: field `github_username` dari `anggota.local.md`
+     (baca langsung lewat path-nya, bukan lewat pencarian, karena file ini di-gitignore). Kalau file tidak ada,
+     JANGAN menebak dan jangan memakai nama lain: minta manusia membuatnya dulu.
+     Tool AI: nama tool dan model yang dipakai bila diketahui.
+   - Ringkasan prompt: ringkas prompt yang diberikan manusia di sesi itu.
+   - Hasil yang dipakai dan perubahan: isi dari FAKTA yang bisa agent lihat, yaitu apa yang dihasilkan,
+     bug yang ditemukan tes otomatis dan diperbaiki agent, dan perubahan manual manusia yang terdeteksi lewat
+     `git status` / `git diff` pada file task itu. Jangan mengarang. Kalau tidak ada perubahan manusia yang
+     terdeteksi, tulis: "Dipakai apa adanya, belum ada perubahan manual dari anggota."
+   - Hanya untuk penggunaan yang penting (memengaruhi fitur, struktur kode, atau desain). Task sepele
+     (typo, rename) tidak perlu dicatat.
+   - Kalau manusia mengedit sesudah sesi, ia bisa minta: "update log task Tx dengan perubahan saya".
+     Agent membaca `git diff` lalu melengkapi kolom itu.
 3. **Catatan kemungkinan bug/risiko** pada kode yang baru dibuat (untuk bahan refleksi nomor 3).
 4. **2-3 pertanyaan latihan** seperti yang mungkin ditanyakan dosen, mis. "Jelaskan apa yang terjadi saat
    hash berubah dari `#/villa` ke `#/villa/v01`." Jawaban TIDAK diberikan kecuali diminta.
 5. **Pengingat commit**: sarankan pesan commit deskriptif dan ingatkan commit dari akun anggota yang mengerjakan.
 
-Tugas manusia setelah itu: jalankan dan uji kodenya, isi `[ISI MANUAL]` dengan kata-kata sendiri
-(termasuk bug yang ditemukan dan bagian yang ditulis ulang), tempel ke `docs/ai-log.md`, lalu commit.
-Log itu bagian dari pernyataan integritas yang ditandatangani, jadi isinya harus sesuai kenyataan.
+Tugas manusia setelah itu: baca baris log sekali (10 detik) dan koreksi kalau tidak sesuai kenyataan, lalu commit.
+Log itu bagian dari pernyataan integritas yang ditandatangani, jadi isinya harus benar. Agent hanya bisa menulis
+apa yang ia lihat, jadi perubahan yang kamu buat di luar sesi harus kamu tambahkan atau minta agent mengeceknya.
+
+## File identitas lokal (`anggota.local.md`)
+- Isinya hanya `github_username` dan `peran`. Beda untuk tiap anggota, ada di `.gitignore`, TIDAK boleh di-commit.
+- Template yang ikut di-commit: `anggota.local.example.md`.
+- Jangan menulis nama asli, NIM, email, atau data pribadi lain di file itu, karena dibaca tool AI.
+- Kalau `git status` menampilkan `anggota.local.md` sebagai file baru (untracked), JANGAN di-add. Hentikan dan
+  ingatkan manusia untuk mengecek `.gitignore`.

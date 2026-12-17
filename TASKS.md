@@ -27,13 +27,13 @@ dan state. Makanya B dan C punya task JS sendiri di bawah, bukan cuma CSS atau d
 Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) supaya tidak bentrok.
 
 ## Fase 0 - Setup (skill: github-workflow-pages)
-- [x] T0.1 [A] Buat repo publik `luxstay-spa`, tambah semua anggota sebagai collaborator, struktur folder,
+- [X] T0.1 [A] Buat repo publik `luxstay-spa`, tambah semua anggota sebagai collaborator, struktur folder,
       `index.html` semantik, README awal.
-- [x] T0.2 [A] Pasang `.github/workflows/deploy.yml`, Settings > Pages > Source: GitHub Actions,
+- [X] T0.2 [A] Pasang `.github/workflows/deploy.yml`, Settings > Pages > Source: GitHub Actions,
       pastikan run hijau dan URL Pages terbuka. Salin URL ke README dan About repo.
-- [ ] T0.3 [A] Buat `data/villas.json` berisi 2 villa contoh sesuai skema (termasuk `altGambar`), siapkan folder
+- [X] T0.3 [A] Buat `data/villas.json` berisi 2 villa contoh sesuai skema (termasuk `altGambar`), siapkan folder
       `media/`, dan pastikan `docs/panduan-data.md` bisa dipakai C. Commit, lalu kabari C.
-- [ ] T0.4 [A] CSS baseline minimal (reset, container, grid kartu, form sederhana, navbar polos), cukup agar
+- [X] T0.4 [A] CSS baseline minimal (reset, container, grid kartu, form sederhana, navbar polos), cukup agar
       halaman terbaca dan berfungsi. Tandai `/* === BASELINE (akan diganti B) === */`.
 - [ ] T0.5 [B] Tulis `docs/design-brief.md`: arah visual (suasana, palet 4-6 warna, font, konsep hero, referensi)
       dan sketsa tata letak halaman utama. Commit di branch `docs/design-brief`. (skill: responsive-css-luxstay)
