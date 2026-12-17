@@ -27,9 +27,9 @@ dan state. Makanya B dan C punya task JS sendiri di bawah, bukan cuma CSS atau d
 Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) supaya tidak bentrok.
 
 ## Fase 0 - Setup (skill: github-workflow-pages)
-- [ ] T0.1 [A] Buat repo publik `luxstay-spa`, tambah semua anggota sebagai collaborator, struktur folder,
+- [x] T0.1 [A] Buat repo publik `luxstay-spa`, tambah semua anggota sebagai collaborator, struktur folder,
       `index.html` semantik, README awal.
-- [ ] T0.2 [A] Pasang `.github/workflows/deploy.yml`, Settings > Pages > Source: GitHub Actions,
+- [x] T0.2 [A] Pasang `.github/workflows/deploy.yml`, Settings > Pages > Source: GitHub Actions,
       pastikan run hijau dan URL Pages terbuka. Salin URL ke README dan About repo.
 - [ ] T0.3 [A] Buat `data/villas.json` berisi 2 villa contoh sesuai skema (termasuk `altGambar`), siapkan folder
       `media/`, dan pastikan `docs/panduan-data.md` bisa dipakai C. Commit, lalu kabari C.
