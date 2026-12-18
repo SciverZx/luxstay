@@ -166,6 +166,36 @@ main {
   padding: var(--space);
 }
 
+/* Placeholder saat file gambar belum ada / gagal dimuat. */
+.villa-card__placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space);
+  color: var(--muted);
+  background: #e6e1d8;
+  text-align: center;
+}
+
+.villa-card__harga {
+  font-weight: 700;
+}
+
+.villa-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted);
+}
+
+.villa-card__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
 /* ---------- Form sederhana ---------- */
 form {
   display: grid;
