@@ -136,6 +136,44 @@ main {
   max-width: 640px;
 }
 
+/* ---------- Beranda (baseline) ---------- */
+.hero {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1rem 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+}
+
+.hero p {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.hero-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  max-width: 640px;
+}
+
+.hero-search .form-group {
+  flex: 1 1 240px;
+}
+
+.villa-unggulan {
+  display: grid;
+  gap: 1rem;
+}
+
+.villa-unggulan__keterangan {
+  color: var(--muted);
+}
+
 /* ---------- Grid kartu villa ---------- */
 .villa-grid {
   display: grid;
@@ -164,6 +202,36 @@ main {
   flex-direction: column;
   gap: 0.5rem;
   padding: var(--space);
+}
+
+/* Placeholder saat file gambar belum ada / gagal dimuat. */
+.villa-card__placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space);
+  color: var(--muted);
+  background: #e6e1d8;
+  text-align: center;
+}
+
+.villa-card__harga {
+  font-weight: 700;
+}
+
+.villa-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted);
+}
+
+.villa-card__aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
 }
 
 /* ---------- Form sederhana ---------- */

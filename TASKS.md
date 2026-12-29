@@ -46,20 +46,20 @@ Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) sup
       loading dan error state saat fetch.
 - [X] T1.3 [A] `state.js`: state object, `getState/setState/subscribe`, persist Local Storage (try/catch, versi key).
 - [X] T1.4 [A] Komponen `Navbar()` (badge jumlah favorit, one-way binding) dan `Footer()`.
-- [ ] T1.5 [A] `utils.js` (`formatRupiah`, `formatTanggal`, helper `h()`) dan komponen `VillaCard(villa)`.
-- [ ] T1.6 [A] Halaman `home.js`: hero sederhana, villa unggulan memakai `VillaCard`, pencarian cepat.
+- [X] T1.5 [A] `utils.js` (`formatRupiah`, `formatTanggal`, helper `h()`) dan komponen `VillaCard(villa)`.
+- [X] T1.6 [A] Halaman `home.js`: hero sederhana, villa unggulan memakai `VillaCard`, pencarian cepat.
 
 ## Fase 2 - Fitur (skill: villa-booking-logic)
 Kerjakan sesudah handoff 25 Des untuk B dan C. Bagian A boleh mulai lebih awal.
 
 **[A] Inti booking**
-- [ ] T2.1 [A] `villas.js`: daftar + pencarian dan filter (kota, kategori, harga maks, kapasitas, fasilitas) + sort.
+- [X] T2.1 [A] `villas.js`: daftar + pencarian dan filter (kota, kategori, harga maks, kapasitas, fasilitas) + sort.
       Two-way binding, filter diingat di Local Storage.
-- [ ] T2.2 [A] `villa-detail.js`: gambar, fasilitas, deskripsi, peta Leaflet, tombol "Pesan sekarang"
+- [X] T2.2 [A] `villa-detail.js`: gambar, fasilitas, deskripsi, peta Leaflet, tombol "Pesan sekarang"
       (galeri sementara berupa gambar biasa, nanti diganti `Gallery` dari B).
-- [ ] T2.3 [A] `bookingLogic.js`: hitung malam, subtotal, biaya layanan, pajak, total; validasi tanggal dan tamu.
-- [ ] T2.4 [A] Komponen `FormBooking(villa)`: validasi lengkap + ringkasan harga live (two-way).
-- [ ] T2.5 [A] `booking.js`: pakai `FormBooking`, simpan ke `state.bookings`, draft form diingat saat refresh,
+- [X] T2.3 [A] `bookingLogic.js`: hitung malam, subtotal, biaya layanan, pajak, total; validasi tanggal dan tamu.
+- [X] T2.4 [A] Komponen `FormBooking(villa)`: validasi lengkap + ringkasan harga live (two-way).
+- [X] T2.5 [A] `booking.js`: pakai `FormBooking`, simpan ke `state.bookings`, draft form diingat saat refresh,
       lalu arahkan ke `#/pesanan`. Konfirmasi sementara sederhana, nanti pakai `Modal` dari B.
 
 **[B] Komponen JS antarmuka + desain**

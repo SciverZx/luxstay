@@ -3,6 +3,10 @@
 
 import { Footer } from "./components/Footer.js";
 import { Navbar, tandaiNavAktif } from "./components/Navbar.js";
+import { BookingPage } from "./pages/booking.js";
+import { HomePage } from "./pages/home.js";
+import { VillaDetailPage } from "./pages/villa-detail.js";
+import { VillasPage } from "./pages/villas.js";
 import { tambahRute, mulaiRouter } from "./router.js";
 
 const URL_VILLA = "data/villas.json";
@@ -84,37 +88,13 @@ async function muatVilla() {
 
 // --- Rute sementara sampai halaman asli dibuat ---
 
-tambahRute(
-  "/",
-  (ctx) =>
-    buatHalaman(
-      "Beranda",
-      "Selamat datang di Luxstay.",
-      `Saat ini ada ${ctx.villas.length} villa di data contoh.`,
-    ),
-  { judul: "Beranda" },
-);
+tambahRute("/", HomePage, { judul: "Beranda" });
 
-tambahRute(
-  "/villa",
-  (ctx) => buatHalaman("Daftar Villa", `${ctx.villas.length} villa siap ditampilkan.`),
-  { judul: "Villa" },
-);
+tambahRute("/villa", VillasPage, { judul: "Villa" });
 
-tambahRute(
-  "/villa/:id",
-  (ctx) => {
-    const villa = ctx.villas.find((item) => item.id === ctx.params.id);
-    if (!villa) return null; // router menampilkan halaman tidak ditemukan
+tambahRute("/villa/:id", VillaDetailPage, { judul: "Detail Villa" });
 
-    return buatHalaman(
-      villa.nama,
-      villa.deskripsi,
-      `Lokasi: ${villa.kota}, ${villa.area} - kapasitas ${villa.kapasitas} tamu.`,
-    );
-  },
-  { judul: "Detail Villa" },
-);
+tambahRute("/booking/:id", BookingPage, { judul: "Booking Villa" });
 
 tambahRute(
   "/favorit",

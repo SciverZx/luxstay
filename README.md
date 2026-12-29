@@ -26,7 +26,7 @@ Proyek akhir mata kuliah Front-end Web Development (TI253307), Semester III.
 - HTML5 semantik, CSS3 (Flexbox, Grid, media query, animasi), JavaScript ES6+ (ES modules)
 - Tanpa framework. Routing, komponen, dan state dibuat sendiri
 - GitHub Pages + GitHub Actions untuk deploy
-- Library via CDN: [ISI, misalnya Leaflet (peta), SweetAlert2 (notifikasi)]
+- Library via CDN: Leaflet 1.9.4 (peta lokasi villa)
 
 ## Fitur utama
 
