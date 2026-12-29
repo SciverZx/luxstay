@@ -47,7 +47,7 @@ Setelah handoff 25 Des, A berhenti mengedit `css/styles.css` (B yang pegang) sup
 - [X] T1.3 [A] `state.js`: state object, `getState/setState/subscribe`, persist Local Storage (try/catch, versi key).
 - [X] T1.4 [A] Komponen `Navbar()` (badge jumlah favorit, one-way binding) dan `Footer()`.
 - [X] T1.5 [A] `utils.js` (`formatRupiah`, `formatTanggal`, helper `h()`) dan komponen `VillaCard(villa)`.
-- [ ] T1.6 [A] Halaman `home.js`: hero sederhana, villa unggulan memakai `VillaCard`, pencarian cepat.
+- [X] T1.6 [A] Halaman `home.js`: hero sederhana, villa unggulan memakai `VillaCard`, pencarian cepat.
 
 ## Fase 2 - Fitur (skill: villa-booking-logic)
 Kerjakan sesudah handoff 25 Des untuk B dan C. Bagian A boleh mulai lebih awal.

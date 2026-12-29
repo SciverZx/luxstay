@@ -3,6 +3,7 @@
 
 import { Footer } from "./components/Footer.js";
 import { Navbar, tandaiNavAktif } from "./components/Navbar.js";
+import { HomePage } from "./pages/home.js";
 import { tambahRute, mulaiRouter } from "./router.js";
 
 const URL_VILLA = "data/villas.json";
@@ -84,16 +85,7 @@ async function muatVilla() {
 
 // --- Rute sementara sampai halaman asli dibuat ---
 
-tambahRute(
-  "/",
-  (ctx) =>
-    buatHalaman(
-      "Beranda",
-      "Selamat datang di Luxstay.",
-      `Saat ini ada ${ctx.villas.length} villa di data contoh.`,
-    ),
-  { judul: "Beranda" },
-);
+tambahRute("/", HomePage, { judul: "Beranda" });
 
 tambahRute(
   "/villa",
